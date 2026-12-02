@@ -1,0 +1,60 @@
+---
+layout: default
+title: Programme
+---
+<section class="page-header"><div class="container"><p class="hero-kicker">CIM Days 2027</p><h1 class="section-title">Programme</h1><p class="lead mb-0">Retrouvez les conférences, ateliers et démonstrations de la journée.</p></div></section>
+<section class="container py-5">
+  {% for session in site.data.sessions %}
+    <article class="session-card">
+      <div class="d-flex flex-column flex-md-row gap-3">
+
+        <div class="session-time">
+          <p class="text-primary fw-bold mb-0">{{ session.time }} - {{ session.end }}</p>
+        </div>
+
+        <div class="flex-grow-1">
+
+          <h2 class="h5 section-title">
+            {{ session.title }}
+
+            {% if session.kind == "pleniere" %}
+              <span class="badge bg-primary">Plénière</span>
+            {% elsif session.kind == "atelier" %}
+              <span class="badge bg-success">Atelier</span>
+            {% elsif session.kind == "pause" %}
+              <span class="badge bg-warning text-dark">Pause</span>
+            {% elsif session.kind == "demonstration" %}
+              <span class="badge bg-info text-dark">Démonstration</span>
+            {% else %}
+              <span class="badge bg-secondary">{{ session.kind }}</span>
+            {% endif %}
+          </h2>
+
+          <p class="text-secondary small">
+            {{ session.room }}
+          </p>
+           {% for talk in session.talks %}
+              {% assign speaker = site.data.speakers | where: "id", talk.speaker | first %}
+
+              <div class="border-top pt-2 mt-2">
+                <strong>{{ talk.title }}</strong>
+
+                {% if speaker %}
+                  <span class="text-secondary">— {{ speaker.name }}</span>
+                {% else %}
+                  <span class="text-danger">— Intervenant à préciser</span>
+                {% endif %}
+              </div>
+            {% endfor %}
+
+          <div class="border-top pt-2 mt-2">
+
+            <!-- TODO : afficher le titre de la communication -->
+            <!-- TODO : retrouver et afficher l'intervenant -->
+          </div>
+
+        </div>
+      </div>
+    </article>
+  {% endfor %}
+  </section>
